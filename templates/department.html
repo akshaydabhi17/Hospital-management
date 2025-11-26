@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Departments</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Departments Section -->
+  <section id="departments" class="departments section py-5">
+    <div class="container text-center mb-5">
+      <h2>Our Departments</h2>
+      <p>We provide high-quality healthcare services across multiple specializations.</p>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <!-- Sidebar Tabs -->
+        <div class="col-lg-3 mb-3">
+          <ul class="nav nav-tabs flex-column" id="deptTabs">
+            <li class="nav-item">
+              <a class="nav-link active" data-bs-toggle="tab" href="#cardiology">Cardiology</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="tab" href="#neurology">Neurology</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="tab" href="#hepatology">Hepatology</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="tab" href="#pediatrics">Pediatrics</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="tab" href="#eyecare">Eye Care</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="col-lg-9">
+          <div class="tab-content">
+            
+            <!-- Cardiology -->
+            <div class="tab-pane fade show active" id="cardiology">
+              <div class="row align-items-center">
+                <div class="col-lg-8">
+                  <h3>Cardiology</h3>
+                  <p class="fst-italic">Specialized in heart and blood vessel treatments.</p>
+                  <p>Our cardiology department offers advanced diagnostic tools and surgical procedures to ensure patients receive the best possible care for heart-related conditions.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                  <img src="static/images/i1.png" class="img-fluid rounded shadow" alt="Cardiology">
+                </div>
+              </div>
+            </div>
+
+            <!-- Neurology -->
+            <div class="tab-pane fade" id="neurology">
+              <div class="row align-items-center">
+                <div class="col-lg-8">
+                  <h3>Neurology</h3>
+                  <p class="fst-italic">Focused on brain, spine, and nervous system care.</p>
+                  <p>Our neurology team provides comprehensive treatments for strokes, epilepsy, and neurodegenerative diseases with world-class facilities.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                  <img src="static/images/i2.png" class="img-fluid rounded shadow" alt="Neurology">
+                </div>
+              </div>
+            </div>
+
+            <!-- Hepatology -->
+            <div class="tab-pane fade" id="hepatology">
+              <div class="row align-items-center">
+                <div class="col-lg-8">
+                  <h3>Hepatology</h3>
+                  <p class="fst-italic">Special care for liver, gallbladder, and pancreas diseases.</p>
+                  <p>We provide advanced treatment for liver disorders including hepatitis, cirrhosis, and fatty liver disease.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                  <img src="static/images/i3.png" class="img-fluid rounded shadow" alt="Hepatology">
+                </div>
+              </div>
+            </div>
+
+            <!-- Pediatrics -->
+            <div class="tab-pane fade" id="pediatrics">
+              <div class="row align-items-center">
+                <div class="col-lg-8">
+                  <h3>Pediatrics</h3>
+                  <p class="fst-italic">Healthcare services for infants, children, and adolescents.</p>
+                  <p>Our pediatric team ensures child wellness with immunizations, regular checkups, and specialized treatments for various childhood illnesses.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                  <img src="static/images/i4.png" class="img-fluid rounded shadow" alt="Pediatrics">
+                </div>
+              </div>
+            </div>
+
+            <!-- Eye Care -->
+            <div class="tab-pane fade" id="eyecare">
+              <div class="row align-items-center">
+                <div class="col-lg-8">
+                  <h3>Eye Care</h3>
+                  <p class="fst-italic">Comprehensive ophthalmology services.</p>
+                  <p>We provide vision screenings, cataract surgery, glaucoma care, and corrective lens services for patients of all ages.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                  <img src="static/images/i5.png" class="img-fluid rounded shadow" alt="Eye Care">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}

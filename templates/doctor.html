@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static' , filename='style.css') }}">
+  <title>Doctors Profile</title>
+</head>
+<body>
+
+  <div class="container">
+    <div class="title-section">
+      <h2>Doctors</h2>
+      <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=12" alt="Walter White" />
+        <div class="card-content">
+          <h3>Walter White</h3>
+          <h4>Chief Medical Officer</h4>
+          <p>Explicabo voluptatem mollitia et repellat qui dolorum quasi</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=32" alt="Sarah Jhonson" />
+        <div class="card-content">
+          <h3>Sarah Jhonson</h3>
+          <h4>Anesthesiologist</h4>
+          <p>Aut maiores voluptates amet et quis praesentium qui senda para</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=5" alt="William Anderson" />
+        <div class="card-content">
+          <h3>William Anderson</h3>
+          <h4>Cardiology</h4>
+          <p>Quisquam facilis cum velit laborum corrupti fuga rerum quia</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=18" alt="Amanda Jepson" />
+        <div class="card-content">
+          <h3>Amanda Jepson</h3>
+          <h4>Neurosurgeon</h4>
+          <p>Dolorum tempora officiis odit laborum officiis et et accusamus</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="gallery-section" id="gallery">
+  <h2>Gallery</h2>
+  <p class="gallery-description">Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+  <div class="gallery-grid">
+    <!-- Existing images -->
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-1.jpg" alt="Gallery Image 1" />
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-2.jpg" alt="Gallery Image 2" />
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-3.jpg" alt="Gallery Image 3" />
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-4.jpg" alt="Gallery Image 4" />
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-5.jpg" alt="Gallery Image 5" />
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-6.jpg" alt="Gallery Image 6" />
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-7.jpg" alt="Gallery Image 7" />
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-8.jpg" alt="Gallery Image 8" />
+    
+    <!-- Your provided image added here -->
+    <img src="https://themewagon.github.io/MediLab/assets/img/gallery/gallery-1.jpg" alt="Added Gallery Image" />
+  </div>
+</section>
+
+</body>
+</html>
+
+{% endblock %}

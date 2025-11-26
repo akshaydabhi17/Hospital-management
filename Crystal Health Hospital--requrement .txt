@@ -1,0 +1,11 @@
+name of project  :- Crystal Health Hospital
+module : home,about,contact,appoinment,department,signin,login
+
+---requirement---
+
+--flask
+--flask_mysqldb
+--MySQLdb.cursors
+--re
+
+-----------------

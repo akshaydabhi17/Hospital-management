@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Appointment</title>
+    <style>
+        form { max-width: 400px; margin: auto; background: #f9f9f9; padding: 20px; border-radius: 8px; }
+        label { display: block; margin: 8px 0 4px; }
+        input { width: 100%; padding: 8px; margin-bottom: 10px; }
+        .btn { background: blue; color: white; padding: 8px 15px; border: none; border-radius: 5px; }
+        .btn:hover { background: darkblue; }
+    </style>
+    
+</head>
+<body>
+    <h2 style="text-align:center;">Update Appointment</h2>
+    <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="patientName" value="{{appointment[1]}}" required>
+
+        <label>Email:</label>
+        <input type="email" name="patientEmail" value="{{appointment[2]}}" required>
+
+        <label>Phone:</label>
+        <input type="text" name="patientPhone" value="{{appointment[3]}}" required>
+
+        <label>Department:</label>
+        <input type="text" name="department" value="{{appointment[4]}}" required>
+
+        <label>Doctor:</label>
+        <input type="text" name="doctor_data" value="{{appointment[5]}}" required>
+
+        <label>Date:</label>
+        <input type="date" name="appointmentDate" value="{{appointment[6]}}" required>
+
+        <label>Time:</label>
+        <input type="time" name="appointmentTime" value="{{appointment[7]}}" required>
+
+        <button type="submit" class="btn">Save</button>
+    </form>
+</body>
+</html>

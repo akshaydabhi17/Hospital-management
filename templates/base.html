@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>Hospital Website</title>
+ </head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="static/images/logo.jpg" alt="Doctor Logo">
+    <span>Crystal Health Hospital</span>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav>
+      <ul id="menu">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('department') }}">Department</a></li>
+        <li><a href="{{ url_for('doctor') }}">Doctors</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        <li><a  class="appointment-btn" href="{{ url_for('appointment') }}" >Appointment</a></li>
+        <li><a class=" login-btn" href="{{ url_for('login') }}">Login</a></li>
+        <li><a class="fa-solid fa-right-from-bracket"  href="{{ url_for('logout') }}"></a></li>
+      </ul>
+    </nav>
+  </header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    {% if category == 'logout' %}
+      <script>
+        alert("{{ message }}");
+      </script>
+    {% endif %}
+  {% endfor %}
+{% endwith %}
+
+   <!-- Main content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- footer  -->
+
+  <footer>
+  <div class="footer-container">
+    <!-- About -->
+    <div class="footer-section about">
+      <h2>Crystal Health Hospital</h2>
+      <p>
+        We are committed to providing the best healthcare services for you
+        and your family. Your health is our priority.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section links">
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('department') }}">Department</a></li>
+        <li><a href="{{ url_for('doctor') }}">Doctors</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-section contact">
+      <h2>Contact Us</h2>
+      <p>📍 A108 Adam Street, New York, NY 535022</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ info@crystalhealthH.com</p>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-section social">
+      <h2>Follow Us</h2>
+      <div class="social-icons">
+        <a href="#">🌐</a>
+        <a href="#">🐦</a>
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Crystal Health Hospital. All Rights Reserved.</p>
+  </div>
+</footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>

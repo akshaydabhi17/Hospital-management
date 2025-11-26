@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+ <!-- Hero Section -->
+  
+   <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h5>WELCOME TO CRYSTAL HEALTH HOSPITAL</h5>
+      <h1>We are here <br> for your <span>Care</span></h1>
+      <p>
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, 
+        there live the blind texts. Separated they live in Bookmarksgrove.
+      </p>
+      <a href="{{ url_for('appointment') }}" class="btn">Make an appointment</a>
+    </div>
+  </section>
+
+   <section class="services">
+    <div class="service-box">
+      <div class="icon">➕</div>
+      <h3>Emergency Services</h3>
+      <p>24/7 Emergency Care – Always Here When You Need Us Most.Immediate Medical Attention with Compassion and Care.Critical Care at the Right Time, Every Time.Fast, Reliable & Life-Saving Emergency Response.Round-the-Clock Emergency Services for Every Patient.Your Health Can’t Wait – Neither Do We.Trusted Emergency Care, Just a Call Away.</p>
+      <span class="highlight">Call Us:+91 98765 43210</span>
+    </div>
+
+    <div class="service-box">
+      <div class="icon">⏰</div>
+      <h3>Doctors Schedule</h3>
+      <p>Our doctor schedule service helps patients plan their visits with ease. You can view updated timings, availability, and consultation hours to book your appointment at the most convenient time.Stay informed with our regularly updated doctor schedules. Patients can check availability in advance and avoid long waiting times, ensuring smooth and timely consultations.</p>
+      <a href="#" class="link">Learn More</a>
+    </div>
+
+    <div class="service-box">
+      <div class="icon">📅</div>
+      <h3>Online Appointment</h3>
+      <p>Book your doctor’s appointment online anytime, anywhere. Our hassle-free system lets you choose your preferred doctor, date, and time without waiting in long queues.</p>
+      <a href="#" class="link">Get Appointment</a>
+    </div>
+  </section>
+
+{% endblock %}

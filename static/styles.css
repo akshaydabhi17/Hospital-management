@@ -1,0 +1,64 @@
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: url('https://www.shutterstock.com/image-photo/this-image-showcases-intersection-healthcare-260nw-2512696361.jpg') no-repeat center center/cover;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.signup-container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    width: 300px;
+    text-align: center;
+}
+
+.signup-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.signup-container input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.signup-container button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.signup-container button:hover {
+    background: #218838;
+}
+
+.flash-messages {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.flash-messages li {
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+a{
+  text-decoration: none;
+}
+
+.flash-messages li.success { background: #d4edda; color: #155724; }
+.flash-messages li.danger { background: #f8d7da; color: #721c24; }

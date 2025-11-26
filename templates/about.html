@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Medicare</title>
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <section class="about-section">
+    <h2 class="section-title">About us</h2>
+    <div class="about-container">
+      
+      <!-- Left: Doctor Image -->
+      <div class="about-image">
+        <img src="static/images/1.jpg" alt="Doctor Image">
+      </div>
+
+      <!-- Right: Content -->
+      <div class="about-content">
+        <h3>We are provided special health services</h3>
+        <p>
+          Unlike traditional methods, you can see in real time what is or is not 
+          working for your business online.
+        </p>
+
+        <div class="service-item">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <div>
+            <h4>Bills & Insurance</h4>
+            <p>Manage your bills and insurance claims with ease.</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <i class="fa-solid fa-flask"></i>
+          <div>
+            <h4>Cancer Screening</h4>
+            <p>Advanced cancer screening methods for early detection.</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <div>
+            <h4>Cardiac Surgery</h4>
+            <p>Expert cardiac surgeons with 24/7 emergency support.</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <i class="fa-solid fa-brain"></i>
+          <div>
+            <h4>Neurology</h4>
+            <p>Comprehensive care for neurological conditions.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment</title>
+   <script>
+        const doctorData = {{ doctor_data | tojson }};
+
+        function updateDoctors() {
+            const dept = document.getElementById("department").value;
+            const doctorSelect = document.getElementById("doctor");
+            doctorSelect.innerHTML = "";
+
+            if (doctorData[dept]) {
+                doctorData[dept].forEach(function(doctor) {
+                    const option = document.createElement("option");
+                    option.value = doctor;
+                    option.text = doctor;
+                    doctorSelect.appendChild(option);
+                });
+            }
+        }
+    </script>
+
+  <style>
+    /* General page styling */
+/* General page styling */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* Container */
+.container {
+  max-width: 600px;
+  background: #fff;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* Success message */
+.success-message {
+  display: none;
+  background: #d4edda;
+  color: #155724;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Inputs & Select */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #3498db;
+  outline: none;
+  box-shadow: 0 0 6px rgba(52, 152, 219, 0.3);
+}
+
+/* Button */
+/* button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #3498db;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+} */
+
+button:hover {
+  background: #2980b9;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    margin: 20px;
+    padding: 20px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  button {
+    font-size: 14px;
+  }
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Book an Appointment</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flash-messages">
+              {% for category, message in messages %}
+                 <script>
+                   alert("{{ message }}");
+                 </script>
+              {% endfor %}
+            </ul>
+          {% endif %}
+    {% endwith %}
+    <div id="successMsg" class="success-message">Appointment successfully created!</div>
+
+    <form method="POST" id="appointmentForm" novalidate>
+      <label for="patientName">Patient Name *</label>
+      <input type="text" id="patientName" name="patientName" placeholder="Enter patient full name" required />
+
+      <label for="patientEmail">Email *</label>
+      <input type="email" id="patientEmail" name="patientEmail" placeholder="Enter email address" required />
+
+      <label for="patientPhone">Phone Number *</label>
+      <input type="tel" id="patientPhone" name="patientPhone" placeholder="Enter phone number" pattern="[0-9]{10}" required />
+
+       <label for="department">Select Department:</label>
+        <select id="department" name="department" onchange="updateDoctors()">
+            {% for dept in departments %}
+                <option value="{{ dept }}">{{ dept.title() }}</option>
+            {% endfor %}
+        </select>
+        <label for="doctor">Select Doctor:</label>
+        <select id="doctor" name="doctor">
+        </select>
+
+      <label for="appointmentDate">Appointment Date *</label>
+      <input type="date" id="appointmentDate" name="appointmentDate" required />
+
+      <label for="appointmentTime">Appointment Time *</label>
+      <input type="time" id="appointmentTime" name="appointmentTime" required />
+
+      <label for="notes">Additional Notes</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Any additional information..."></textarea>
+      <button type="submit">Create Appointment</button>
+    </form>
+  </div>
+
+ <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script>
+        // Initialize doctor list on page load
+        updateDoctors();
+    </script>
+
+</body>
+</html>
+{%endblock%}
